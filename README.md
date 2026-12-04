@@ -1,2 +1,1 @@
-website :
-website machine learning
+opo iki
