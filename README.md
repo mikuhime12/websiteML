@@ -1,3 +1,4 @@
+Klasifikasi bisa pakek :
 - Logistic Regresion
 - K-Nearest Neigbors(KNN)
 -Decision Tree
