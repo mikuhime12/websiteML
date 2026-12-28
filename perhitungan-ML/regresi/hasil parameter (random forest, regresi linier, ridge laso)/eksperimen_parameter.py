@@ -29,7 +29,7 @@
 #
 # Hasil yang dibuat script ini (di folder yang sama):
 #   - ringkasan_model_terbaik.csv   -> parameter terbaik tiap model
-#   - hasil_semua_parameter.csv     -> semua kombinasi yang dicoba
+#   - hasil_parameter.csv     -> semua kombinasi yang dicoba
 #   - grafik_perbandingan_model.png -> grafik R2 dan MAE
 # ================================================================
 
@@ -250,7 +250,7 @@ print(
 )
 
 ringkasan.to_csv(DI_SINI / "ringkasan_model_terbaik.csv", index=False)
-semua.to_csv(DI_SINI / "hasil_semua_parameter.csv", index=False)
+semua.to_csv(DI_SINI / "hasil_parameter.csv", index=False)
 
 fig, axes = plt.subplots(1, 2, figsize=(13, 5.5))
 warna = ["#8C2F4B" if i == 0 else "#B9A7AD" for i in range(len(ringkasan))]
@@ -271,6 +271,6 @@ plt.tight_layout()
 plt.savefig(DI_SINI / "grafik_perbandingan_model.png", dpi=150)
 print(
     "\nFile hasil tersimpan di folder yang sama: "
-    "ringkasan_model_terbaik.csv, hasil_semua_parameter.csv, "
+    "ringkasan_model_terbaik.csv, hasil_parameter.csv, "
     "grafik_perbandingan_model.png"
 )
