@@ -17,17 +17,24 @@ from sklearn.pipeline import make_pipeline
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 
-# Cari dataset: argumen CLI dulu, lalu relatif terhadap lokasi script ini
-# (script di perhitunganMl/Klasifikasi/ -> dataset di DataSet/ di root repo),
-# terakhir file di folder kerja saat ini.
+# Cari dataset: argumen CLI dulu, lalu relatif terhadap lokasi script ini.
+# Script ada di perhitungan-ML/Klasifikasi/knn/, dataset ada di DataSet/
+# di root repo, jadi dari folder script harus naik 3 tingkat.
+# Kandidat lain disertakan supaya script tetap jalan kalau foldernya
+# dipindah (misalnya di Klasifikasi/ langsung) atau dijalankan dari root repo.
 SCRIPT_DIR = Path(__file__).resolve().parent
 if len(sys.argv) > 1:
     PATH = Path(sys.argv[1])
 else:
-    PATH = next(
-        (p for p in (SCRIPT_DIR.parent.parent / "DataSet" / "dataset_harga_rumah.csv",
-                     Path("dataset_harga_rumah.csv")) if p.exists()),
-        SCRIPT_DIR.parent.parent / "DataSet" / "dataset_harga_rumah.csv")
+    KANDIDAT = [
+        SCRIPT_DIR.parents[2] / "DataSet" / "dataset_harga_rumah.csv",
+        SCRIPT_DIR.parents[1] / "DataSet" / "dataset_harga_rumah.csv",
+        SCRIPT_DIR.parent / "DataSet" / "dataset_harga_rumah.csv",
+        SCRIPT_DIR / "dataset_harga_rumah.csv",
+        Path("DataSet") / "dataset_harga_rumah.csv",
+        Path("dataset_harga_rumah.csv"),
+    ]
+    PATH = next((p for p in KANDIDAT if p.exists()), KANDIDAT[0])
 LABELS = ["Murah", "Sedang", "Mahal"]
 
 df = pd.read_csv(PATH)
