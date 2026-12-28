@@ -52,10 +52,17 @@ from sklearn.preprocessing import StandardScaler
 # LANGKAH 1 — Cari dan baca dataset
 # ----------------------------------------------------------------
 DI_SINI = Path(__file__).resolve().parent
+# Script ini ada di perhitungan-ML/regresi/hasil parameter (...)/,
+# dataset ada di DataSet/ di root repo, jadi dari folder script
+# harus naik 3 tingkat. Kandidat lain disertakan supaya script
+# tetap jalan kalau foldernya dipindah atau dijalankan dari root repo.
 KANDIDAT_DATASET = [
+    DI_SINI.parents[2] / "DataSet" / "dataset_harga_rumah.csv",  # root repo
+    DI_SINI.parents[1] / "DataSet" / "dataset_harga_rumah.csv",
+    DI_SINI.parent / "DataSet" / "dataset_harga_rumah.csv",
     DI_SINI / "dataset_harga_rumah.csv",                      # sefolder script ini
-    DI_SINI.parents[1] / "DataSet" / "dataset_harga_rumah.csv",  # struktur repo asli
-    Path.home() / "workspace/user/files/dataset_harga_rumah.csv",  # lokasi upload (mesin DINO)
+    Path("DataSet") / "dataset_harga_rumah.csv",              # dijalankan dari root repo
+    Path("dataset_harga_rumah.csv"),
 ]
 path_dataset = next((p for p in KANDIDAT_DATASET if p.exists()), None)
 if path_dataset is None:
