@@ -17,5 +17,10 @@ Regresi bisa pakai Algoritma :
 -Ridge/Lasso
 -Random Forest Regressor dan XGBoost/Gradient Boosting
 
+-klasifikasi dengan 3 algoritma
+-knn
+-Logistic regresion
+-Linear Discriminant analisyst
+
 masih vanila, belum ada experiment parameter untuk membandingkan model terbaik yang dipakek yang mana 🥲
 

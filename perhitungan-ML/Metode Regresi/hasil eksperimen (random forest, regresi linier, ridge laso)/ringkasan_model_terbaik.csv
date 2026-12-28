@@ -1,0 +1,5 @@
+model,parameter_terbaik,cv_r2_rata_rata,r2_uji,mae_uji_juta,rmse_uji_juta
+Regresi Linear,{'fit_intercept': True},0.9378,0.9307,72.91,90.13
+Ridge,"{'ridge__alpha': 1.0, 'ridge__fit_intercept': True}",0.9378,0.9307,72.96,90.14
+Lasso,"{'lasso__alpha': 0.001, 'lasso__fit_intercept': True}",0.9378,0.9307,72.91,90.13
+Random Forest,"{'max_depth': None, 'max_features': 0.5, 'min_samples_leaf': 1, 'n_estimators': 300}",0.8918,0.904,84.85,106.09
