@@ -1,26 +1,35 @@
-Klasifikasi bisa pakek :
-- Logistic Regresion
-- K-Nearest Neigbors(KNN)
--Decision Tree
--Suport Vector Machine(SVM)
--Linear/Quadratic
--perceptron
+# RumahKira
 
-Regresi bisa pakai Algoritma :
--Linear Regresion
--Ridge/Lasso
--Random Forest Regressor dan XGBoost/Gradient Boosting
--MLPRegressor
+Butuh Node.js 20+ dan Python 3. Jalankan di dua terminal.
 
--regresi linear dengan 3 algoritma
--Linear Regresion
--Ridge/Lasso
--Random Forest Regressor dan XGBoost/Gradient Boosting
+Terminal 1 (backend):
 
--klasifikasi dengan 3 algoritma
--knn
--Logistic regresion
--Linear Discriminant analisyst
+    cd backend
+    npm install
+    npm run migrate:up
+    npm run admin -- admin@contoh.com admin passwordKuat123
+    npm start
 
-masih vanila, belum ada experiment parameter untuk membandingkan model terbaik yang dipakek yang mana 🥲
+Terminal 2 (frontend):
 
+    cd frontend
+    npm install
+    npm start
+
+Atau, setelah instalasi, jalankan keduanya dari folder utama dengan `npm run dev`.
+
+Buka http://localhost:5173
+
+## Persiapan ML (sebelum `npm run dev`)
+
+    cd backend
+    pip install -r ml/requirements.txt
+    npm run train
+
+## File .env
+Salin `.env.example` menjadi `.env` di **backend/** dan di **frontend/**, lalu isi.
+
+- backend/.env: PORT, SESSION_SECRET (wajib diganti), PYTHON_BIN, BATAS_MAHAL_JUTA
+- frontend/.env: PORT, BACKEND_URL
+
+Jika port backend diubah, sesuaikan BACKEND_URL. Skrip riset asli ada di riset-ml/.

@@ -1,0 +1,5 @@
+node_modules/
+backend/data/*.db
+.env
+backend/ml/models/*
+backend/data/pilihan.json

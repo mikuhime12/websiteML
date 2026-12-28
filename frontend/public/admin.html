@@ -1,0 +1,54 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title><link rel="stylesheet" href="/style.css"></head><body>
+<header><strong>Admin</strong><a href="/">Halaman utama</a></header>
+<main><div class="grid" id="ringkas"></div>
+<form class="kartu" id="atur"><h2>Algoritma untuk pengguna</h2><div class="grid"><label>Regresi (harga)<select name="regresi"></select></label><label>Klasifikasi (murah/mahal)<select name="klasifikasi"></select></label></div><p id="batas"></p><button>Simpan</button> <span id="info" role="status"></span></form>
+<form class="kartu" id="uji"><h2>Tes semua model</h2><div class="grid" id="isian"></div><p><button>Jalankan tes</button></p><p id="pesan" role="alert"></p><div class="tabel"><table><thead><tr><th>Algoritma</th><th>Jenis</th><th>Hasil</th><th>Evaluasi data uji</th></tr></thead><tbody id="tes"></tbody></table></div></form>
+<div class="kartu"><h2>Pengguna</h2><div class="tabel"><table><thead><tr><th>Username</th><th>Email</th><th>Peran</th><th>Terdaftar (UTC)</th><th>Aksi</th></tr></thead><tbody id="users"></tbody></table></div></div></main>
+<script src="/fields.js"></script>
+<script>
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function muat() {
+  const d = await (await fetch('/api/admin')).json();
+  if (!d.users) return (location.href = '/login.html');
+  document.querySelector('#ringkas').innerHTML = [['Total pengguna', d.users.length], ['Prediksi sejak server menyala', d.prediksi], ['PDF diunduh', d.pdf], ['Status ML', d.mlTerakhir]]
+    .map(([a, b]) => `<div class="kartu">${a}<h2>${esc(b)}</h2></div>`).join('');
+  document.querySelector('#users').innerHTML = d.users.map((u) => `<tr><td>${esc(u.username)}</td><td>${esc(u.email)}</td><td>${esc(u.role)}</td><td>${esc(u.created_at)}</td><td>${u.role === 'user' ? `<button data-id="${u.id}">Hapus</button>` : ''}</td></tr>`).join('');
+}
+document.querySelector('#users').onclick = async (e) => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  if (b.textContent === 'Hapus') return (b.textContent = 'Yakin hapus?');
+  await fetch('/api/admin/users/' + b.dataset.id, { method: 'DELETE' });
+  muat();
+};
+muat();
+
+const $ = (s) => document.querySelector(s);
+const kirim = (url, method, body) => fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+let ml;
+$('#isian').innerHTML = FIELDS.map(([k, label, min, max, step], i) =>
+  `<label>${label}<input name="${k}" type="number" min="${min}" max="${max}" step="${step}" value="${[120, 90, 3, 2, 10, 8, 1, 7][i]}" required></label>`).join('');
+(async () => {
+  const res = await fetch('/api/admin/ml');
+  if (!res.ok) return;
+  ml = await res.json();
+  for (const jenis in ml.algo)
+    $('#atur').elements[jenis].innerHTML = Object.entries(ml.algo[jenis]).map(([k, n]) => `<option value="${k}"${ml.pilihan[jenis] === k ? ' selected' : ''}>${n}</option>`).join('');
+  $('#batas').textContent = ml.metrik.batas_mahal_juta ? `Mahal jika di atas Rp ${ml.metrik.batas_mahal_juta} juta` : 'Model belum dilatih';
+})();
+$('#atur').onsubmit = async (e) => {
+  e.preventDefault();
+  const res = await kirim('/api/admin/ml', 'PUT', Object.fromEntries(new FormData(e.target)));
+  $('#info').textContent = res.ok ? 'Tersimpan' : 'Gagal menyimpan';
+};
+$('#uji').onsubmit = async (e) => {
+  e.preventDefault();
+  $('#pesan').textContent = 'Menguji…';
+  const res = await kirim('/api/admin/ml/test', 'POST', Object.fromEntries([...new FormData(e.target)].map(([k, v]) => [k, Number(v)])));
+  const hasil = await res.json();
+  $('#pesan').textContent = res.ok ? '' : hasil.error;
+  if (!res.ok) return;
+  $('#tes').innerHTML = Object.entries(ml.algo).flatMap(([jenis, a]) => Object.entries(a).map(([k, n]) =>
+    `<tr><td>${n}</td><td>${jenis}</td><td>${esc(hasil[k].error ? 'Gagal: ' + hasil[k].error : hasil[k].nilai + (jenis === 'regresi' ? ' juta' : ''))}</td><td>${esc(ml.metrik[k] ?? '-')}</td></tr>`)).join('');
+};
+</script></body></html>
