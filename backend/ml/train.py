@@ -4,7 +4,7 @@ from pathlib import Path
 import joblib, pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.linear_model import Lasso, LinearRegression, LogisticRegression, Ridge
-from sklearn.metrics import accuracy_score, mean_absolute_error, r2_score
+from sklearn.metrics import accuracy_score, mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import GridSearchCV, train_test_split
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
@@ -35,12 +35,13 @@ KLASIFIKASI = {
     "decision_tree": DecisionTreeClassifier(max_depth=5, random_state=42),
     "svm": pakai(SVC()),
 }
+(HERE / "models").mkdir(exist_ok=True)
 metrik = {"batas_mahal_juta": batas}
 for daftar, y, regresi in ((REGRESI, harga, True), (KLASIFIKASI, kelas, False)):
     a, b, c, d = train_test_split(X, y, test_size=0.2, random_state=42, stratify=None if regresi else y)
     for nama, model in daftar.items():
         p = model.fit(a, c).predict(b)
-        metrik[nama] = (f"R² {r2_score(d, p):.3f}, MAE {mean_absolute_error(d, p):.1f} juta" if regresi
+        metrik[nama] = (f"R² {r2_score(d, p):.3f}, MAE {mean_absolute_error(d, p):.1f} juta, RMSE {mean_squared_error(d, p) ** 0.5:.1f} juta" if regresi
                         else f"akurasi {accuracy_score(d, p):.1%}")
         joblib.dump(model, HERE / "models" / f"{nama}.joblib")
         print(nama, metrik[nama])

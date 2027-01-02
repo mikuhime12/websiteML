@@ -69,9 +69,12 @@ Catatan persiapan fitur per algoritma:
 Algoritma berikut sudah ada kodenya dan dilatih dengan perintah
 `npm run train` dari folder `backend/`. Hasil latih disimpan per algoritma
 sebagai `backend/ml/models/<nama>.joblib`, dan metriknya ditulis ke
-`backend/ml/models/metrik.json`. File model dan metrik itu **belum ada di
-zip**, jadi nilai metriknya belum bisa ditulis di dokumen ini sebelum
-pelatihan dijalankan.
+`backend/ml/models/metrik.json`. File model dan metrik itu **sudah
+disertakan** di paket website terintegrasi ini (hasil pelatihan dari dataset
+yang sama); jalankan ulang `npm run train` bila versi scikit-learn berbeda.
+Metrik data uji hasil pelatihan: Regresi Linear R² 0,931, MAE 72,9 juta,
+RMSE 90,1 juta; Random Forest Regressor R² 0,904, MAE 84,9 juta,
+RMSE 106,1 juta.
 
 Pembagian data untuk semua model backend: **80% latih / 20% uji**,
 `random_state=42`; khusus klasifikasi memakai `stratify` agar proporsi kelas
@@ -106,10 +109,13 @@ di data latih dan uji sama.
 | Pemanggilan ML dari API | `backend/server.js` | Fungsi `panggilML(...)`, dipakai `POST /api/predict` dan `POST /api/admin/ml/test` |
 | Tampilan pilihan dan tes semua model | `frontend/public/admin.html` | Bagian “Algoritma untuk pengguna” dan “Tes semua model” |
 
-Alur prediksinya: pengguna mengisi 8 fitur → `POST /api/predict` menjalankan
-satu model regresi terpilih untuk harga dan satu model klasifikasi terpilih
-untuk kategori `Murah`/`Mahal` → hasil ditampilkan dan bisa diunduh sebagai
-PDF setelah login.
+Alur prediksinya: pengguna mengisi 8 fitur → `POST /api/predict` selalu
+menjalankan **Regresi Linear dan Random Forest Regressor** (keduanya metode
+regresi harga, bukan klasifikasi) plus satu model klasifikasi terpilih untuk
+kategori `Murah`/`Mahal` → kedua harga prediksi regresi ditampilkan berdua
+di website beserta metrik evaluasinya, dan bisa diunduh sebagai PDF setelah
+login. Pilihan regresi admin menentukan harga utama; halaman admin juga bisa
+mengetes semua model.
 
 ## Perbedaan notebook dan backend
 

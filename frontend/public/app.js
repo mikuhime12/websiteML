@@ -4,9 +4,12 @@ $('#isian').innerHTML = FIELDS.map(([k, label, min, max, step]) =>
 const buka = () => { $('#menu').hidden = true; $('#cek').hidden = false; };
 $('#buka').onclick = buka;
 
-function tampil({ harga_juta, kelas }) {
-  $('#harga').textContent = harga_juta === null ? 'Harga belum tersedia' : `Rp ${harga_juta.toLocaleString('id-ID')} juta`;
-  $('#kelas').textContent = `Kategori: ${kelas ?? 'belum tersedia'}`;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function tampil({ harga_juta, regresi_hasil, kelas, klasifikasi }) {
+  const daftar = regresi_hasil?.length ? regresi_hasil : [{ nama: 'Regresi', harga_juta }];
+  $('#regresi').innerHTML = daftar.map((r) =>
+    `<div class="kartu"><h3>Harga prediksi ${esc(r.nama)}</h3><div class="harga">${r.harga_juta === null ? 'belum tersedia' : `Rp ${r.harga_juta.toLocaleString('id-ID')} juta`}</div>${r.metrik ? `<p>Evaluasi data uji: ${esc(r.metrik)}</p>` : ''}</div>`).join('');
+  $('#kelas').textContent = `Kategori (${klasifikasi || 'klasifikasi'}): ${kelas ?? 'belum tersedia'}`;
   $('#hasil').hidden = false;
 }
 $('#form').oninput = () => ($('#hasil').hidden = true);
