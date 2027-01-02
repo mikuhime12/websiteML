@@ -1,11 +1,11 @@
 Machine Learning :
     -Metode :
-        - Algoritma :
+        - Klasifikasi :
           - KNN
           - Naive Bayes
           - Random Forest
     - Metode :
-        - Algoritma
+        - Regresi :
           - KnnRegressor
           - RandomForest
           - RegresiLinear
