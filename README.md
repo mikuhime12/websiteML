@@ -33,3 +33,17 @@ Salin `.env.example` menjadi `.env` di **backend/** dan di **frontend/**, lalu i
 - frontend/.env: PORT, BACKEND_URL
 
 Jika port backend diubah, sesuaikan BACKEND_URL. Skrip riset asli ada di riset-ml/.
+
+Machine Learning Metode :
+ - Metode Klasifikasi :
+   - Algoritma yang digunakan :
+      - KNN (KNeighborsClassifier)
+      - Naive Bayes (GaussianNB)
+      - Random Forest (RandomForestClassifier)
+  
+
+ - Metode Regresi
+    - Algoritma yang digunakan :
+        - Linear Regression / Ridge
+        - KNN Regressor (KNeighborsRegressor)
+        - Random Forest Regressor (RandomForestRegressor)
