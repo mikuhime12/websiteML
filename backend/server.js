@@ -12,7 +12,7 @@ const FIELDS = require('./fields.js');
 const app = express();
 const fs = require('fs');
 const ALGO = {
-  regresi: { linear: 'Regresi Linear', ridge: 'Ridge', lasso: 'Lasso', random_forest: 'Random Forest' },
+  regresi: { linear: 'Regresi Linear', ridge: 'Ridge', lasso: 'Lasso', random_forest: 'Random Forest Regressor' },
   klasifikasi: { knn: 'KNN', logistic: 'Logistic Regression', decision_tree: 'Decision Tree', svm: 'SVM' }
 };
 const FILE_PILIHAN = path.join(__dirname, 'data', 'pilihan.json');
@@ -64,14 +64,22 @@ app.post('/api/predict', wrap(async (req, res) => {
   const { input, salah } = cekInput(req.body);
   if (salah) return res.status(400).json({ error: salah });
   const { regresi, klasifikasi } = pilihan;
-  const r = await panggilML(input, [regresi, klasifikasi]);
-  const harga_juta = r[regresi].nilai ?? null;
+  // Regresi Linear dan Random Forest Regressor selalu dijalankan dan ditampilkan
+  // berdua di website (keduanya metode regresi harga, bukan klasifikasi).
+  const kunciRegresi = [...new Set(['linear', 'random_forest', regresi])];
+  const r = await panggilML(input, [...kunciRegresi, klasifikasi]);
+  const metrik = infoML().metrik;
+  const regresi_hasil = kunciRegresi.map((k) => ({
+    kunci: k, nama: ALGO.regresi[k], harga_juta: r[k].nilai ?? null,
+    metrik: metrik[k] || null, error: r[k].error || null
+  }));
+  const harga_juta = r[regresi].nilai ?? regresi_hasil.find((h) => h.harga_juta !== null)?.harga_juta ?? null;
   const kelas = r[klasifikasi].nilai ?? null;
-  stat.mlTerakhir = r[regresi].error || r[klasifikasi].error || 'Berhasil';
+  stat.mlTerakhir = regresi_hasil.find((h) => h.error)?.error || r[klasifikasi].error || 'Berhasil';
   if (harga_juta === null && kelas === null)
     return res.status(503).json({ error: 'Layanan perhitungan sedang bermasalah' });
   stat.prediksi++;
-  req.session.hasil = { input, harga_juta, kelas, regresi: ALGO.regresi[regresi], klasifikasi: ALGO.klasifikasi[klasifikasi] };
+  req.session.hasil = { input, harga_juta, regresi_hasil, kelas, regresi: ALGO.regresi[regresi], klasifikasi: ALGO.klasifikasi[klasifikasi] };
   res.json(req.session.hasil);
 }));
 
@@ -141,9 +149,10 @@ app.get('/api/pdf', (req, res) => {
   doc.fontSize(10).text(`Untuk: ${req.session.user.username} | ${new Date().toLocaleDateString('id-ID')}`).moveDown();
   doc.fontSize(12);
   FIELDS.forEach(([key, label]) => doc.text(`${label}: ${h.input[key]}`));
-  doc.moveDown().fontSize(18).text(h.harga_juta === null ? 'Harga: tidak tersedia' : `Rp ${h.harga_juta.toLocaleString('id-ID')} juta`);
-  doc.text(`Kategori: ${h.kelas ?? 'tidak tersedia'}`);
-  doc.fontSize(10).text(`Algoritma: ${h.regresi} dan ${h.klasifikasi}`);
+  doc.moveDown().fontSize(14).text('Hasil regresi (prediksi harga):');
+  for (const r of h.regresi_hasil || [{ nama: h.regresi, harga_juta: h.harga_juta }])
+    doc.text(r.harga_juta === null ? `${r.nama}: tidak tersedia` : `${r.nama}: Rp ${r.harga_juta.toLocaleString('id-ID')} juta`);
+  doc.moveDown(0.5).text(`Kategori (${h.klasifikasi}): ${h.kelas ?? 'tidak tersedia'}`);
   doc.moveDown().fontSize(9).text('Hasil perkiraan model, bukan penilaian resmi.');
   doc.end();
 });

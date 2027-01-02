@@ -10,7 +10,7 @@ def main():
             import joblib, pandas as pd
             model = joblib.load(Path(__file__).parent / "models" / f"{nama}.joblib")
             nilai = model.predict(pd.DataFrame([req["input"]])[list(model.feature_names_in_)])[0]
-            hasil[nama] = {"nilai": str(nilai) if isinstance(nilai, str) else round(float(nilai), 2)}
+            hasil[nama] = {"nilai": str(nilai) if isinstance(nilai, str) else round(max(0.0, float(nilai)), 2)}
         except FileNotFoundError:
             hasil[nama] = {"error": "Model belum dilatih (npm run train)"}
         except Exception as e:

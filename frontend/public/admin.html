@@ -1,7 +1,7 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin</title><link rel="stylesheet" href="/style.css"></head><body>
 <header><strong>Admin</strong><a href="/">Halaman utama</a></header>
 <main><div class="grid" id="ringkas"></div>
-<form class="kartu" id="atur"><h2>Algoritma untuk pengguna</h2><div class="grid"><label>Regresi (harga)<select name="regresi"></select></label><label>Klasifikasi (murah/mahal)<select name="klasifikasi"></select></label></div><p id="batas"></p><button>Simpan</button> <span id="info" role="status"></span></form>
+<form class="kartu" id="atur"><h2>Algoritma untuk pengguna</h2><div class="grid"><label>Regresi utama (harga)<select name="regresi"></select></label><label>Klasifikasi (murah/mahal)<select name="klasifikasi"></select></label></div><p>Pengguna selalu melihat dua hasil regresi: <strong>Regresi Linear</strong> dan <strong>Random Forest Regressor</strong>. Pilihan regresi utama menentukan harga yang dipakai sebagai hasil utama/PDF.</p><p id="batas"></p><button>Simpan</button> <span id="info" role="status"></span></form>
 <form class="kartu" id="uji"><h2>Tes semua model</h2><div class="grid" id="isian"></div><p><button>Jalankan tes</button></p><p id="pesan" role="alert"></p><div class="tabel"><table><thead><tr><th>Algoritma</th><th>Jenis</th><th>Hasil</th><th>Evaluasi data uji</th></tr></thead><tbody id="tes"></tbody></table></div></form>
 <div class="kartu"><h2>Pengguna</h2><div class="tabel"><table><thead><tr><th>Username</th><th>Email</th><th>Peran</th><th>Terdaftar (UTC)</th><th>Aksi</th></tr></thead><tbody id="users"></tbody></table></div></div></main>
 <script src="/fields.js"></script>
