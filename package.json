@@ -1,0 +1,5 @@
+{
+  "name": "harga-rumah",
+  "private": true,
+  "scripts": { "dev": "node dev.js" }
+}
