@@ -36,9 +36,9 @@ notebook, pakai definisi label, fitur, dan urutan fitur yang sama persis.
 | Klasifikasi | KNN | `KNeighborsClassifier` | `machineLearning/MetodeKlasifikasi/KNN.ipynb` | Kelas `Murah`/`Mahal` | Baru berisi sel markdown penanda bagian, belum ada sel kode |
 | Klasifikasi | Naive Bayes | `GaussianNB` | `machineLearning/MetodeKlasifikasi/NaiveBayes.ipynb` | Kelas `Murah`/`Mahal` | File kosong (0 byte), belum ada kode |
 | Klasifikasi | Random Forest | `RandomForestClassifier` | `machineLearning/MetodeKlasifikasi/RandomForest.ipynb` | Kelas `Murah`/`Mahal` | File kosong (0 byte), belum ada kode |
-| Regresi | Regresi Linear / Ridge | `LinearRegression` / `Ridge` | `machineLearning/MetodeRegresi/RegresiLinear.ipynb` | Harga (juta rupiah) | File kosong (0 byte), belum ada kode |
+| Regresi | Regresi Linear / Ridge | `LinearRegression` / `Ridge` | `machineLearning/MetodeRegresi/RegresiLinear.ipynb` | Harga (juta rupiah) | Selesai: kode lengkap dan sudah dijalankan (MAE 72,91 juta, R² 0,9307) |
 | Regresi | KNN Regressor | `KNeighborsRegressor` | `machineLearning/MetodeRegresi/KnnRegresor.ipynb` | Harga (juta rupiah) | File kosong (0 byte), belum ada kode |
-| Regresi | Random Forest Regressor | `RandomForestRegressor` | `machineLearning/MetodeRegresi/RandomForestRegresor.ipynb` | Harga (juta rupiah) | File kosong (0 byte), belum ada kode |
+| Regresi | Random Forest Regressor | `RandomForestRegressor` | `machineLearning/MetodeRegresi/RandomForestRegresor.ipynb` | Harga (juta rupiah) | Selesai: kode lengkap dan sudah dijalankan (MAE 84,85 juta, R² 0,9040) |
 
 Setiap notebook ditandai dengan sel markdown per tahap pengerjaan, disesuaikan
 dengan algoritmanya:
@@ -121,8 +121,9 @@ Supaya tidak salah klaim, statusnya dibedakan seperti ini:
 - **Ada di backend, belum ada notebooknya:** Lasso, Logistic Regression,
   Decision Tree, dan SVM.
 - **Ada di keduanya:** KNN klasifikasi, Regresi Linear/Ridge, dan Random
-  Forest Regressor. Walaupun namanya sama, kode notebooknya tetap harus
-  dikerjakan sendiri; yang sudah berjalan saat ini adalah kode backend.
+  Forest Regressor. Notebook Regresi Linear/Ridge dan Random Forest
+  Regressor sudah selesai dikerjakan dan dijalankan; notebook KNN
+  klasifikasi masih berupa kerangka markdown.
 
 Jadi, untuk laporan: algoritma website yang sudah terimplementasi adalah
 **Linear, Ridge, Lasso, Random Forest Regressor, KNN, Logistic Regression,
